@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ Hàng Của Bạn - DatPerfume</title>
+  <link rel="stylesheet" href="thietke/style_common.css">
+  <link rel="stylesheet" href="thietke/form_pages.css">
+  <style>
+    /* CSS bổ sung để thu nhỏ ảnh trong bảng giỏ hàng hợp lý */
+    .cart-thumb {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .cart-table td {
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="sidebar"><h1>AUTHENTIC</h1></div>
+    <div class="main">
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="index.html">Trang Chủ</a></li>
+          <li><a href="nam.html">Nước Hoa Nam</a></li>
+          <li><a href="nu.html">Nước Hoa Nữ</a></li>
+          <li><a href="hotro.html">Hỗ Trợ</a></li>
+          <li><a href="labbaitap.html">LabBaiTap</a></li>
+        </ul>
+      </nav>
+
+      <div class="title"><h2>Giỏ Hàng</h2></div>
+      
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Hình Ảnh</th>
+            <th>Tên Sản Phẩm</th>
+            <th>Đơn Giá</th>
+            <th>Số Lượng</th>
+            <th>Tổng Giá Sản Phẩm</th>
+          </tr>
+        </thead>
+        <tbody id="cart-items">
+          <!-- JS sinh dòng tự động ở đây -->
+        </tbody>
+      </table>
+
+      <div class="total-summary">
+        <h3>Tổng Tiền Thanh Toán: <span id="final-total">0đ</span></h3>
+        <button class="btn" onclick="checkoutCart()">Tiến Hành Đặt Hàng</button>
+        <button class="btn" style="background:#888;" onclick="clearCart()">Xóa Giỏ Hàng</button>
+      </div>
+    </div>
+  </header>
+
+ <script src="JavaScript/giohang.js"></script>
+</body>
+</html>

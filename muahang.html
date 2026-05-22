@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông Tin Mua Hàng - DatPerfume</title>
+  <link rel="stylesheet" href="thietke/style_common.css">
+      <link rel="stylesheet" href="thietke/form_pages.css">
+  <style>
+    /* Khung hiển thị hình ảnh sản phẩm xem trước trong Form */
+    .order-preview-img {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .order-preview-img img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 2px solid #d8c3bd;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="sidebar"><h1>AUTHENTIC</h1></div>
+    <div class="main">
+      <div class="form-container">
+        <h2 style="text-align:center; color:#b58f87; margin-bottom:20px;">Thông Tin Người Mua Hàng</h2>
+        
+        <form id="orderForm" onsubmit="processOrder(event)">
+          <div class="form-group">
+            <label>Họ và Tên *</label>
+            <input type="text" id="fullname" placeholder="Nhập tên của bạn">
+          </div>
+          <div class="form-group">
+            <label>Số điện thoại *</label>
+            <input type="text" id="phone" placeholder="Nhập số điện thoại">
+          </div>
+          <div class="form-group">
+            <label>Tỉnh/Thành phố *</label>
+            <input type="text" id="province" placeholder="Ví dụ: TP Hồ Chí Minh">
+          </div>
+          <div class="form-group">
+            <label>Quận/Huyện/Phường *</label>
+            <input type="text" id="ward" placeholder="Ví dụ: Phường 12, Tân Bình">
+          </div>
+          <div class="form-group">
+            <label>Địa chỉ (Số nhà, Tên đường, Căn hộ) *</label>
+            <input type="text" id="street" placeholder="Ví dụ: 32/34 Trường Hoàng Thanh">
+          </div>
+          
+          <hr style="border:0; height:1px; background:#f3ece9; margin:20px 0;">
+          
+          <!-- HÌNH ẢNH SẢN PHẨM XEM TRƯỚC -->
+          <div class="order-preview-img">
+            <img id="prod-img" src="" alt="Hình ảnh sản phẩm">
+          </div>
+
+          <div class="form-group">
+            <label>Sản phẩm đặt mua</label>
+            <input type="text" id="prod-name" readonly style="background:#f9f9f9; font-weight:bold; text-align: center;">
+          </div>
+          
+          <div class="form-group">
+            <label>Số lượng mua</label>
+            <div class="quantity-control" style="justify-content: center;">
+              <button type="button" class="quantity-btn" onclick="changeQty(-1)">-</button>
+              <input type="text" id="prod-qty" class="quantity-input" value="1" readonly>
+              <button type="button" class="quantity-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          
+          <div class="form-group" style="text-align: center;">
+            <label>Tổng chi phí thanh toán</label>
+            <div id="total-price" style="font-size:26px; color:#b58f87; font-weight:bold;">0đ</div>
+          </div>
+
+          <button type="submit" class="btn" style="width:100%; padding:14px;">Xác Nhận Đặt Hàng</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <script src="JavaScript/muahang.js"></script>
+  
+</body>
+</html>

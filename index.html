@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Chủ - DatPerfume</title>
+  <link rel="stylesheet" href="thietke/style_common.css">
+  <link rel="stylesheet" href="thietke/index.css">
+</head>
+<body>
+
+  <header>
+    <div class="sidebar">
+      <h1>AUTHENTIC</h1>
+    </div>
+
+    <div class="main">
+      <div class="header-bar">
+        <div class="logo-area">
+          <img src="Hình ảnh/572277090_122205004814055588_651931340714076566_n.jpg" alt="Logo">
+          <h1>DatPerfume</h1>
+        </div>
+        <div class="search-box">
+              <input type="text" id="index-search-input" placeholder="Nhập tên nước hoa...">
+              <button onclick="searchFromIndex()">Tìm</button>
+            </div>
+
+            <!-- Đừng quên thêm đoạn script này vào ngay dưới thanh tìm kiếm hoặc cuối file index.html -->
+            <script>
+            function searchFromIndex() {
+              const keyword = document.getElementById('index-search-input').value.trim();
+              if (keyword === "") {
+                alert("Vui lòng nhập tên sản phẩm cần tìm!");
+                return;
+              }
+              // Chuyển hướng sang trang chi tiết kèm theo từ khóa tìm kiếm trên URL
+              window.location.href = `chitiet.html?search=${encodeURIComponent(keyword)}`;
+            }
+            </script>
+        <a href="giohang.html" class="cart-icon-btn">🛒 Giỏ Hàng</a>
+      </div>
+
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Trang Chủ</a></li>
+          <li><a href="nam.html">Nước Hoa Nam</a></li>
+          <li><a href="nu.html">Nước Hoa Nữ</a></li>
+          <li><a href="hotro.html">Hỗ Trợ</a></li>
+          <li><a href="labbaitap.html">LabBaiTap</a></li>
+        </ul>
+      </nav>
+
+      <div class="banner">
+        <img src="Hình ảnh/379932791_122094332552055588_7892988301553314956_n.png" alt="Banner">
+      </div>
+
+      <div class="title">
+        <h2>Sản Phẩm Nổi Bật</h2>
+      </div>
+      <div class="products">
+        <div class="card">
+          <img src="Hình ảnh/sauvage edp.webp" alt="Dior Sauvage">
+          <div class="card-content">
+            <h3>Dior Sauvage Eau De Parfum</h3>
+            <div class="price">2.850.000đ</div>
+            <a href="chitiet.html?id=nam_dior" class="btn">Xem Chi Tiết</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="Hình ảnh/chanel coco.webp" alt="Chanel Coco">
+          <div class="card-content">
+            <h3>Chanel Coco Mademoiselle</h3>
+            <div class="price">3.200.000đ</div>
+            <a href="chitiet.html?id=nu_chanel" class="btn">Xem Chi Tiết</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="title">
+        <h2>Sản Phẩm Mới</h2>
+      </div>
+      <div class="products">
+        <div class="card">
+          <img src="Hình ảnh/bleu-de-chanel.jpg" alt="Bleu de Chanel">
+          <div class="card-content">
+            <h3>Bleu de Chanel Parfum</h3>
+            <div class="price">3.500.000đ</div>
+            <a href="chitiet.html?id=nam_chanel" class="btn">Xem Chi Tiết</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="Hình ảnh/libre.jpg" alt="YSL Libre">
+          <div class="card-content">
+            <h3>YSL Libre EDP</h3>
+            <div class="price">2.950.000đ</div>
+            <a href="chitiet.html?id=nu_libre" class="btn">Xem Chi Tiết</a>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <h2>Đạt Perfume</h2>
+        <p>📍 Địa chỉ: 32/34 Trường Hoàng Thanh, Phường 12, Tân Bình, TP Hồ Chí Minh</p>
+        <p>📞 Hotline liên hệ: 0937102184 | Chính Hãng - Xách Tay</p>
+      </footer>
+    </div>
+  </header>
+
+</body>
+</html>

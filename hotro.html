@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hỗ Trợ Khách Hàng - DatPerfume</title>
+  <link rel="stylesheet" href="thietke/style_common.css">
+  <link rel="stylesheet" href="thietke/form_pages.css">
+<body>
+  <header>
+    <div class="sidebar"><h1>AUTHENTIC</h1></div>
+    <div class="main">
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="index.html">Trang Chủ</a></li>
+          <li><a href="nam.html">Nước Hoa Nam</a></li>
+          <li><a href="nu.html">Nước Hoa Nữ</a></li>
+          <li><a href="hotro.html" class="active">Hỗ Trợ</a></li>
+          <li><a href="labbaitap.html">LabBaiTap</a></li>
+        </ul>
+      </nav>
+
+      <div class="form-container">
+        <h2 style="text-align:center; color:#b58f87; margin-bottom:25px;">Gửi Yêu Cầu Hỗ Trợ</h2>
+        
+        <form id="supportForm" onsubmit="validateSupportForm(event)">
+          <div class="form-group">
+            <label>Họ và tên</label>
+            <input type="text" id="sup-name" placeholder="Nhập tên của bạn">
+          </div>
+          <div class="form-group">
+            <label>Số điện thoại</label>
+            <input type="text" id="sup-phone" placeholder="Nhập số điện thoại">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="text" id="sup-email" placeholder="Nhập email của bạn">
+          </div>
+          <div class="form-group">
+            <label>Lý do liên hệ</label>
+            <textarea id="sup-reason" placeholder="Nội dung cần hỗ trợ giải đáp..."></textarea>
+          </div>
+          
+          <button type="submit" class="btn" style="width:100%; padding:12px;">Gửi Yêu Cầu</button>
+        </form>
+      </div>
+
+      <footer>
+        <h2>Đạt Perfume</h2>
+        <p>📍 Địa chỉ: 32/34 Trường Hoàng Thanh, Phường 12, Tân Bình, TP Hồ Chí Minh</p>
+        <p>📞 Hotline liên hệ: 0937102184 | Chính Hãng - Xách Tay</p>
+      </footer>
+    </div>
+  </header>
+
+  <script src="JavaScript/hotro.js"></script>
+</body>
+</html>

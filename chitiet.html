@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Sản Phẩm - DatPerfume</title>
+  <link rel="stylesheet" href="thietke/style_common.css">
+  <link rel="stylesheet" href="thietke/chitiet.css">
+</head>
+<body>
+  <header>
+    <div class="sidebar"><h1>AUTHENTIC</h1></div>
+    <div class="main">
+      <div class="header-bar">
+        <div class="logo-area">
+          <img src="Hình ảnh/572277090_122205004814055588_651931340714076566_n.jpg" alt="Logo">
+          <h1>DatPerfume</h1>
+        </div>
+        <a href="giohang.html" class="cart-icon-btn">🛒 Giỏ Hàng</a>
+      </div>
+
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="index.html">Trang Chủ</a></li>
+          <li><a href="nam.html">Nước Hoa Nam</a></li>
+          <li><a href="nu.html">Nước Hoa Nữ</a></li>
+          <li><a href="hotro.html">Hỗ Trợ</a></li>
+          <li><a href="labbaitap.html">LabBaiTap</a></li>
+        </ul>
+      </nav>
+
+      <div class="product-detail-container">
+        <div class="product-detail-img">
+          <img id="p-img" src="" alt="Sản phẩm">
+        </div>
+        <div class="product-detail-info">
+          <h2 id="p-title">Tên nước hoa</h2>
+          <div class="detail-price" id="p-price">0đ</div>
+          
+          <div class="detail-specs">
+            <h3>Thông tin chi tiết</h3><br>
+            <p><strong>Thương hiệu:</strong> <span id="p-brand">-</span></p>
+            <p><strong>Năm sản xuất:</strong> <span id="p-year">-</span></p>
+            <p><strong>Mùi hương đặc trưng:</strong> <span id="p-scent">-</span></p>
+            
+            <!-- Giữ nguyên cấu trúc trên và chỉ thêm 4 dòng này xuống dưới -->
+            <p><strong>Nồng độ:</strong> <span id="p-concentration">-</span></p>
+            <p><strong>Độ lưu hương:</strong> <span id="p-longevity">-</span></p>
+            <p><strong>Các tầng hương:</strong> <br><span id="p-scent-layers">-</span></p>
+            <p style="margin-top: 15px;"><strong>Câu chuyện nước hoa:</strong> <br><span id="p-story">-</span></p>
+          </div>
+
+          <div class="detail-actions">
+            <button class="btn" onclick="addToCart()">Thêm Vào Giỏ</button>
+            <button class="btn" style="background:#b58f87;" onclick="buyNow()">Mua Ngay</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+ <script src="JavaScript/chitiet.js"></script>
+</body>
+</html>

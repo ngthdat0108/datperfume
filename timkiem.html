@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết Quả Tìm Kiếm - DatPerfume</title>
+  <link rel="stylesheet" href="thietke/style_common.css">
+  <link rel="stylesheet" href="thietke/nam_nu.css">
+</head>
+<body>
+  <header>
+    <div class="sidebar"><h1>AUTHENTIC</h1></div>
+    <div class="main">
+      <div class="header-bar">
+        <div class="logo-area">
+          <img src="Hình ảnh/572277090_122205004814055588_651931340714076566_n.jpg" alt="Logo">
+          <h1>DatPerfume</h1>
+        </div>
+        <div class="search-box">
+          <input type="text" id="index-search-input" placeholder="Tìm kiếm nước hoa...">
+          <button onclick="searchFromIndex()">Tìm</button>
+        </div>
+        <a href="giohang.html" class="cart-icon-btn">🛒 Giỏ Hàng</a>
+      </div>
+
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="index.html">Trang Chủ</a></li>
+          <li><a href="nam.html">Nước Hoa Nam</a></li>
+          <li><a href="nu.html">Nước Hoa Nữ</a></li>
+          <li><a href="hotro.html">Hỗ Trợ</a></li>
+        </ul>
+      </nav>
+
+      <div class="title">
+        <h2 id="search-title">Kết quả tìm kiếm</h2>
+      </div>
+
+      <div class="products" id="search-results-grid">
+        </div>
+
+    </div>
+  </header>
+
+  <script src="JavaScript/chitiet.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // 1. Lấy từ khóa query từ URL (?query=chanel)
+      const urlParams = new URLSearchParams(window.location.search);
+      const query = urlParams.get('query');
+      
+      if (!query) {
+        document.getElementById('search-title').innerText = "Không có từ khóa tìm kiếm!";
+        return;
+      }
+
+      document.getElementById('search-title').innerText = `Kết quả tìm kiếm cho: "${query}"`;
+      document.getElementById('index-search-input').value = query;
+
+      // Hàm bỏ dấu tiếng Việt
+      const removeSign = (str) => {
+        return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d");
+      };
+
+      const keyword = query.toLowerCase().trim();
+      const keywordNoSign = removeSign(keyword);
+      
+      const gridContainer = document.getElementById('search-results-grid');
+      let countResults = 0;
+
+      for (const id in productsDB) {
+        const product = productsDB[id];
+        const titleLower = product.title.toLowerCase();
+        const brandLower = product.brand.toLowerCase();
+        
+        const titleNoSign = removeSign(titleLower);
+        const brandNoSign = removeSign(brandLower);
+
+        // Nếu Tên hoặc Hãng chứa từ khóa tìm kiếm
+        if (titleLower.includes(keyword) || titleNoSign.includes(keywordNoSign) ||
+            brandLower.includes(keyword) || brandNoSign.includes(keywordNoSign)) {
+          
+          countResults++;
+          
+          const cardHTML = `
+            <div class="card">
+              <img src="${product.img}" alt="${product.title}">
+              <div class="card-content">
+                <h3>${product.title}</h3>
+                <div class="price">${product.price.toLocaleString('vi-VN')}đ</div>
+                <a href="chitiet.html?id=${id}" class="btn">Xem Chi Tiết</a>
+              </div>
+            </div>
+          `;
+          
+          gridContainer.innerHTML += cardHTML;
+        }
+      }
+
+      if (countResults === 0) {
+        gridContainer.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 50px; color: #888; font-size: 18px;">
+             Không tìm thấy sản phẩm nào phù hợp với từ khóa của bạn.
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
